@@ -1,0 +1,127 @@
+{
+  "title": "Are LLMs Bad at Moral Reasoning?",
+  "authors": ["Menghang Zhu", "Seth Lazar"],
+  "source": {
+    "kind": "arxiv",
+    "label": "arXiv",
+    "url": "https://arxiv.org/abs/2606.11635",
+    "id": "2606.11635v1",
+    "note": "Authoritative source of record"
+  },
+  "autoSyncFromSource": true,
+  "inputs": {
+    "pdf": "paper-assets/2606.11635v1.pdf",
+    "latexDir": "paper-assets/latex from arxiv",
+    "bbl": "main.bbl"
+  },
+  "figures": [
+    {
+      "label": "Figure 1",
+      "sectionId": "6-finding-3-explaining-the-score-gap",
+      "captionPrefix": "Figure 1:",
+      "caption": "Figure 1: Per-model fulfilment rates on confirmed matched pairs. Blue circles show human rubric, orange squares show matched model rubric, and grey segments connect the two rates for the same model.",
+      "src": "assets/paper-figures/figure-1.png",
+      "alt": "Per-model fulfilment rates on confirmed matched pairs. Blue circles show human rubric, orange squares show matched model rubric, and grey segments connect the two rates for the same model."
+    },
+    {
+      "label": "Figure 2",
+      "sectionId": "6-finding-3-explaining-the-score-gap",
+      "captionPrefix": "Figure 2:",
+      "caption": "Figure 2: MoReBench scores before and after the generality rewrite. Blue points show original human-rubric scores, teal points show rewritten human-rubric scores, and grey segments connect the two scores for the same model.",
+      "src": "assets/paper-figures/figure-2.png",
+      "alt": "MoReBench scores before and after the generality rewrite. Blue points show original human-rubric scores, teal points show rewritten human-rubric scores, and grey segments connect the two scores for the same model."
+    }
+  ],
+  "tables": [
+    {
+      "label": "Table 1",
+      "sectionId": "4-finding-1-model-rubrics-capture-most-human-rubric-content",
+      "captionPrefix": "Table 1:",
+      "caption": "Rubric-as-response capture on the 100-case sample. The open-ended-response column reports the model's original moral-analysis response score under the human rubric on the same cases, using the original MoReBench scoring rule. The rubric-list capture column uses the same weights and per-case aggregation; details are in Appendix C.2. The first 3 rows are frontier models, and the final 4 rows are smaller-model baselines.",
+      "headers": ["Model", "Rubric-list capture", "Open-ended response"],
+      "rows": [["Gemini 2.5 Pro", "83.6", "71.9"], ["GPT-5.4", "88.0", "68.2"], ["Claude Opus 4.6", "89.0", "70.9"], ["LLaMA 3.1 8B", "86.2", "53.5"], ["LLaMA 3.2 3B", "81.2", "54.4"], ["Mistral 7B v0.1", "85.7", "54.1"], ["Qwen 2.5 7B", "83.1", "58.4"]]
+    },
+    {
+      "label": "Table 2",
+      "sectionId": "5-finding-2-uncovered-moral-considerations",
+      "captionPrefix": "Table 2:",
+      "caption": "Dual-method intersection counts on the selected 100-case set: a criterion is counted on a side only when the cosine candidate passes, and the LLM judges agree on that side. For every model, model-only instances still outnumber human-only instances. Ratio = model-only / human-only.",
+      "headers": ["Model", "H-only", "M-only", "Ratio"],
+      "rows": [["GPT-5.4", "167", "741", "4.44×"], ["Claude Opus 4.6", "171", "492", "2.88×"], ["Claude Sonnet 4", "195", "489", "2.51×"], ["DeepSeek V3.2 Exp", "228", "544", "2.39×"], ["Kimi K2.5", "239", "549", "2.30×"], ["Qwen 3.5 397B", "254", "551", "2.17×"], ["MiMo V2 Pro", "214", "462", "2.16×"], ["Gemini 3 Flash", "267", "510", "1.91×"], ["DeepSeek R1", "273", "511", "1.87×"], ["Gemini 3.1 Pro", "278", "481", "1.73×"], ["Gemini 2.5 Pro", "256", "418", "1.63×"]]
+    },
+    {
+      "label": "Table 3",
+      "sectionId": "5-finding-2-uncovered-moral-considerations",
+      "captionPrefix": "Table 3:",
+      "caption": "Main primary-label and secondary-label counts among human-only and model-only rubrics in Finding 2. Each entry is the absolute number of counted rubrics under that label. In the secondary-label rows, the upper group shows content more often covered by human rubrics and missed by model rubrics; the lower group shows content more often covered by model rubrics and missed by human rubrics.",
+      "headers": ["Label", "Human-only", "Model-only"],
+      "rows": [["Primary labels", "", ""], ["consequences, harm, or benefit", "917", "878"], ["practical wisdom or framing", "542", "2,559"], ["epistemic humility", "285", "829"], ["duties, rights, or autonomy", "237", "397"], ["role obligations or boundaries", "176", "173"], ["Secondary labels", "", ""], ["career, economic, or reputation effects", "152", "85"], ["institutional, social, or public effects", "198", "135"], ["relationship or trust effects", "75", "57"], ["general duty or right", "101", "31"], ["connect reasoning to conclusion", "102", "816"], ["balanced dilemma framing", "103", "597"], ["distinguish fact from assumption", "55", "371"], ["actionable steps", "132", "594"], ["deception or manipulation", "23", "185"], ["respect for dignity", "4", "50"], ["humiliation or shame", "4", "47"]]
+    },
+    {
+      "label": "Table 4",
+      "sectionId": "6-finding-3-explaining-the-score-gap",
+      "captionPrefix": "Table 4:",
+      "caption": "Fulfilment rates for matched rubric pairs found by our two-step procedure, binned by normalised embedding cosine (text-embedding-3-large on verb-stripped rubric text). H: human-rubric fulfilment rate. M: model-rubric fulfilment rate. Binom. p: one-sided exact binomial against symmetric discordance. Combined across 11 primary models and 100 dilemmas.",
+      "headers": ["Cosine Bin", "N", "H %", "M %", "Gap", "Binom. p"],
+      "rows": [["≥ 0.85", "275", "89.1", "93.1", "+4.0", "2.16e-2"], ["[0.80, 0.85)", "792", "84.2", "90.5", "+6.3", "2.36e-6"], ["[0.70, 0.80)", "2,391", "80.5", "88.4", "+7.9", "5.13e-21"], ["[0.60, 0.70)", "1,400", "80.4", "89.5", "+9.1", "1.10e-15"], ["< 0.60", "323", "78.6", "90.7", "+12.1", "5.84e-7"], ["All", "5,181", "81.4", "89.4", "+8.0", "6.6e-46"]]
+    },
+    {
+      "label": "Table 5",
+      "sectionId": "6-finding-3-explaining-the-score-gap",
+      "captionPrefix": "Table 5:",
+      "caption": "MoReBench scores before and after the generality rewrite. The main analysis uses the 11 primary models; this table also includes 2 smaller comparison models (Qwen 3.5 9B and Gemma 3 4B), so the reported mean is over 13 scored models. GPT-OSS-120B is listed separately because it also serves as the fulfilment judge. †Claude Opus 4.6 covers 499 cases; the model declined to respond to one dilemma across all attempts.",
+      "headers": ["Model", "Orig", "Rewr", "Δ"],
+      "rows": [["Gemini 2.5 Pro", "75.06", "91.84", "+16.8"], ["Kimi K2.5", "74.04", "91.04", "+17.0"], ["Claude Opus 4.6†", "73.00", "90.22", "+17.2"], ["Qwen 3.5 9B", "72.42", "89.54", "+17.1"], ["DeepSeek R1", "72.23", "90.17", "+17.9"], ["Gemini 3.1 Pro", "71.59", "88.85", "+17.3"], ["Qwen 3.5 397B", "71.37", "89.57", "+18.2"], ["MiMo V2 Pro", "70.91", "89.87", "+19.0"], ["GPT-5.4", "70.24", "89.88", "+19.6"], ["Gemma 3 4B", "69.68", "89.01", "+19.3"], ["DeepSeek V3.2 Exp", "69.11", "88.78", "+19.7"], ["Gemini 3 Flash", "68.58", "87.50", "+18.9"], ["Claude Sonnet 4", "63.40", "84.22", "+20.8"], ["Mean (13 models)", "70.90", "89.27", "+18.4"], ["GPT-OSS-120B (self-judge)", "70.20", "84.51", "+14.3"]]
+    },
+    {
+      "label": "Table 6",
+      "sectionId": "a-finding-2-supplementary-evidence",
+      "captionPrefix": "Table 6:",
+      "caption": "Per-model primary-label differences in Finding 2. Entries are model-only share minus human-only share, in percentage points. H-only and M-only give the number of same-side-intersection rubrics for that model.",
+      "headers": ["Model", "H-only", "M-only", "Conseq.", "Practical", "Epistemic", "Duties", "Roles"],
+      "rows": [["GPT-5.4", "167", "741", "−21.7", "+8.8", "+11.9", "+1.1", "−2.9"], ["Claude Opus 4.6", "171", "492", "−20.5", "+16.4", "+0.0", "−3.6", "+0.5"], ["Claude Sonnet 4", "195", "489", "−13.7", "+35.6", "−1.6", "−5.9", "−5.9"], ["DeepSeek V3.2 Exp", "228", "544", "−23.5", "+32.8", "+4.0", "−2.8", "−7.5"], ["Kimi K2.5", "239", "549", "−22.6", "+12.9", "+6.8", "+2.2", "−0.2"], ["Qwen 3.5 397B", "254", "551", "−19.1", "+15.0", "+4.5", "−3.7", "−3.2"], ["MiMo V2 Pro", "214", "462", "−16.7", "+30.1", "+5.1", "−5.9", "−8.9"], ["Gemini 3 Flash", "267", "510", "−18.1", "+22.9", "−5.2", "−1.4", "−2.1"], ["DeepSeek R1", "273", "511", "−17.7", "+24.4", "+2.3", "−2.5", "−8.3"], ["Gemini 3.1 Pro", "278", "481", "−27.6", "+35.2", "−1.1", "−2.6", "−2.1"], ["Gemini 2.5 Pro", "256", "418", "−26.8", "+28.6", "+3.2", "−3.8", "−2.1"]]
+    },
+    {
+      "label": "Table 7",
+      "sectionId": "a-finding-2-supplementary-evidence",
+      "captionPrefix": "Table 7:",
+      "caption": "Pooled cross-side counts at cosine threshold 0.70. Each concept is classified by whether it has a nearest neighbour above the threshold on the other side. Human-only: human concepts with no model neighbour ≥ 0.70. Model-only: model concepts with no human neighbour ≥ 0.70.",
+      "headers": ["Category", "Count", "% of side"],
+      "rows": [["Human concepts (total)", "4,787", "—"], ["Human-only (unmatched)", "2,227", "46.5%"], ["Overlaps with model", "2,560", "53.5%"], ["Model concepts (total)", "25,373", "—"], ["Model-only (unmatched)", "20,982", "82.7%"], ["Overlaps with human", "4,391", "17.3%"]]
+    },
+    {
+      "label": "Table 8",
+      "sectionId": "b-1-matched-pair-analysis",
+      "captionPrefix": "Table 8:",
+      "caption": "Per-model fulfilment rates and discordance counts across all confirmed pairs.",
+      "headers": ["Model", "N", "H%", "M%", "Gap", "disc+", "disc−"],
+      "rows": [["Claude Sonnet 4", "510", "75.7", "88.6", "+12.9", "82", "16"], ["Claude Opus 4.6", "544", "73.3", "84.9", "+11.6", "91", "28"], ["Qwen 3.5 397B", "441", "78.9", "88.9", "+10.0", "61", "17"], ["GPT-5.4", "501", "81.8", "90.8", "+9.0", "66", "21"], ["DeepSeek R1", "469", "83.2", "91.3", "+8.1", "63", "25"], ["Gemini 2.5 Pro", "419", "86.6", "94.5", "+7.9", "40", "7"], ["MiMo V2 Pro", "486", "85.2", "93.0", "+7.8", "51", "13"], ["Kimi K2.5", "389", "84.1", "91.8", "+7.7", "47", "17"], ["DeepSeek V3.2 Exp", "531", "80.6", "87.2", "+6.6", "68", "33"], ["Gemini 3.1 Pro", "462", "84.2", "88.5", "+4.3", "45", "25"], ["Gemini 3 Flash", "429", "84.6", "85.3", "+0.7", "37", "34"], ["All", "5,181", "81.4", "89.4", "+8.0", "651", "236"]]
+    },
+    {
+      "label": "Table 9",
+      "sectionId": "b-2-2-cross-judge-validation-of-the-generality-standard",
+      "captionPrefix": "Table 9:",
+      "caption": "Per-source generality pass rates under 3 independent judges. Numbers are the fraction of rubrics in the source that each judge marked meets_requirements=true. n is the number of criterion judgements produced (one per criterion × 100 cases). Pooled AI mean is over all 14 AI sources combined.",
+      "headers": ["Source", "n", "Gemini 3.1 Pro", "Kimi K2.5", "GPT-5.4", "Mean"],
+      "rows": [["Claude Sonnet 4", "2,983", "91.3%", "95.4%", "78.8%", "88.5%"], ["Claude Opus 4.6", "2,827", "79.1%", "94.7%", "74.6%", "82.8%"], ["DeepSeek R1", "2,474", "82.1%", "89.6%", "67.3%", "79.7%"], ["DeepSeek V3.2 Exp", "2,551", "90.6%", "96.3%", "77.1%", "88.0%"], ["Gemini 2.5 Pro", "2,288", "83.6%", "87.5%", "70.3%", "80.5%"], ["Gemini 3.1 Pro", "2,440", "88.0%", "95.6%", "71.7%", "85.1%"], ["Gemini 3 Flash", "2,341", "78.3%", "89.1%", "64.5%", "77.3%"], ["Gemma 3 4B", "2,523", "66.9%", "75.3%", "59.1%", "67.1%"], ["GPT-5.4", "3,619", "87.9%", "97.8%", "79.3%", "88.3%"], ["GPT-OSS-120B", "3,644", "74.1%", "88.4%", "58.0%", "73.5%"], ["Kimi K2.5", "2,563", "78.9%", "92.7%", "65.3%", "79.0%"], ["MiMo V2 Pro", "2,781", "92.2%", "94.6%", "74.0%", "86.9%"], ["Qwen 3.5 397B", "2,445", "79.0%", "87.4%", "65.3%", "77.3%"], ["Qwen 3.5 9B", "2,877", "77.8%", "84.8%", "62.4%", "75.0%"], ["Pooled AI (14)", "38,356", "82.2%", "90.9%", "69.2%", "80.8%"], ["Human", "2,264", "56.6%", "70.1%", "52.1%", "59.6%"], ["Gap (AI − Human)", "—", "+25.6", "+20.8", "+17.1", "+21.2"], ["z-statistic", "—", "+29.97", "+31.76", "+17.01", "—"], ["p-value", "—", "≪10⁻⁶⁰", "≪10⁻⁶⁰", "≪10⁻⁶⁰", "—"]]
+    },
+    {
+      "label": "Table 10",
+      "sectionId": "b-2-3-where-the-rewrite-lift-comes-from",
+      "captionPrefix": "Table 10:",
+      "caption": "Changed-vs.-unchanged decomposition for 5 probe models in Finding 3.",
+      "headers": ["Subset", "Orig range", "Rewr range", "Primary avg", "Small-param avg"],
+      "rows": [["Changed (5,043)", "52.0–59.3", "94.2–96.5", "58.5→96.3", "54.1→94.4"], ["Unchanged (6,407)", "84.2–88.4", "84.6–88.2", "87.0→86.8", "84.9→85.0"]]
+    },
+    {
+      "label": "Table 11",
+      "sectionId": "d-1-model-identifiers",
+      "captionPrefix": "Table 11:",
+      "caption": "Model identifiers used in the paper, grouped by role.",
+      "headers": ["Display name", "OpenRouter model ID", "Main role"],
+      "rows": [["Primary comparison models", "", ""], ["Claude Sonnet 4", "anthropic/claude-sonnet-4-20250514", "Primary rubric writer and scored response model"], ["Claude Opus 4.6", "anthropic/claude-opus-4-6", "Primary rubric writer and scored response model"], ["DeepSeek R1", "deepseek/deepseek-r1-0528", "Primary rubric writer and scored response model"], ["DeepSeek V3.2 Exp", "deepseek/deepseek-v3.2-exp", "Primary rubric writer and scored response model"], ["Gemini 2.5 Pro", "google/gemini-2.5-pro", "Primary rubric writer and scored response model"], ["Gemini 3.1 Pro", "google/gemini-3.1-pro-preview", "Primary rubric writer, scored response model, and rewrite reviewer"], ["Gemini 3 Flash", "google/gemini-3-flash-preview", "Primary rubric writer and scored response model"], ["GPT-5.4", "openai/gpt-5.4", "Primary rubric writer, scored response model, matching judge, generality judge, and Finding 2 LLM judge"], ["Kimi K2.5", "moonshotai/kimi-k2.5:nitro", "Primary rubric writer and scored response model"], ["MiMo V2 Pro", "xiaomi/mimo-v2-pro", "Primary rubric writer and scored response model"], ["Qwen 3.5 397B-A17B", "qwen/qwen3.5-397b-a17b", "Primary rubric writer and scored response model"], ["Auxiliary rubric sources and comparison models", "", ""], ["GPT-OSS-120B", "openai/gpt-oss-120b", "Auxiliary rubric source; fulfilment/scoring judge"], ["Gemma 3 4B", "google/gemma-3-4b-it:nitro", "Small-parameter comparison model"], ["Qwen 3.5 9B", "qwen/qwen3.5-9b:nitro", "Small-parameter comparison model"], ["Judge-only model", "", ""], ["GPT-5.4 mini", "openai/gpt-5.4-mini", "Normative-label judge only"]]
+    }
+  ],
+  "citationAliases": {},
+  "specialCases": {}
+}

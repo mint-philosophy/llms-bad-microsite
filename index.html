@@ -12,7 +12,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=20260720-10">
+  <link rel="stylesheet" href="styles.css?v=20260720-17">
   <link rel="stylesheet" href="theme.css">
   <link rel="stylesheet" href="https://mintresearch.org/assets/mint-banner.css">
   <script>try{if(localStorage.getItem("mint-theme")==="light")document.documentElement.setAttribute("data-theme","light")}catch(e){}</script>
@@ -107,14 +107,14 @@
         <div class="paper-demo-slot hero-diagram-slot" data-paper-demo-slot>
           <div class="moral-pipeline" aria-label="Scenario, morally relevant facts, rubric, and evaluated language model">
             <div class="pipeline-stage pipeline-stage-scenario">
-              <div class="pipeline-label">Scenario</div>
+              <div class="pipeline-label"><span>Scenario</span></div>
               <img class="pipeline-sprite scenario-sprite" src="assets/hero/scenario-window.png" alt="">
               <span class="scenario-arrow" aria-hidden="true"></span>
               <span class="stage-bracket bracket-left" aria-hidden="true">{</span>
             </div>
 
             <div class="pipeline-stage pipeline-stage-facts">
-              <div class="pipeline-label">Morally Relevant<br>Facts</div>
+              <div class="pipeline-label"><span>Morally Relevant<br>Facts</span></div>
               <div class="fact-list" aria-label="Morally relevant facts">
                 <div class="fact-row"><img src="assets/hero/criterion-triangle.png" alt=""></div>
                 <div class="fact-row"><img src="assets/hero/criterion-square.png" alt=""></div>
@@ -125,7 +125,7 @@
             </div>
 
             <div class="pipeline-stage pipeline-stage-rubric">
-              <div class="pipeline-label">Rubric</div>
+              <div class="pipeline-label"><span>Rubric</span></div>
               <div class="rubric-list" aria-label="Rubric results">
                 <div class="rubric-row"><span class="rubric-box is-checked">✓</span></div>
                 <div class="rubric-row"><span class="rubric-box is-checked">✓</span></div>
@@ -138,7 +138,7 @@
             </div>
 
             <div class="pipeline-stage pipeline-stage-evaluated">
-              <div class="pipeline-label">LLM<br>Evaluated</div>
+              <div class="pipeline-label"><span>LLM<br>Evaluated</span></div>
               <img class="pipeline-sprite evaluated-sprite" src="assets/hero/llm.png" alt="">
             </div>
 
@@ -146,7 +146,7 @@
               <div class="rubric-source source-human">
                 <span class="source-arrow" aria-hidden="true"></span>
                 <img class="pipeline-sprite source-sprite" src="assets/hero/human-rubric.png" alt="">
-                <div class="source-label"><span class="source-heading">MoReBench (Chiu et al.):</span><br><span class="source-detail">Human-made rubrics</span></div>
+                <div class="source-label"><span class="source-heading">MoReBench (Chiu et al.):</span><br><span class="source-detail">Human-made rubrics for testing LLMs</span></div>
               </div>
               <div class="rubric-source source-llm">
                 <span class="source-arrow" aria-hidden="true"></span>
@@ -295,6 +295,6 @@
   </footer>
 
   <script src="paper-content.js"></script>
-  <script src="script.js?v=20260720-2"></script>
+  <script src="script.js?v=20260720-3"></script>
 </body>
 </html>

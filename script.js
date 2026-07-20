@@ -608,11 +608,12 @@ function updateStatus() {
 }
 
 function positionSourceArrows() {
-  const rubricBoxes = Array.from(document.querySelectorAll(".rubric-box"));
-  const targetBox = rubricBoxes[rubricBoxes.length - 1];
-  if (!targetBox) return;
+  const targetPanel = document.querySelector(".rubric-list");
+  const targetLabel = document.querySelector(".pipeline-stage-rubric .pipeline-label");
+  if (!targetPanel || !targetLabel) return;
 
-  const targetRect = targetBox.getBoundingClientRect();
+  const panelRect = targetPanel.getBoundingClientRect();
+  const labelRect = targetLabel.getBoundingClientRect();
   const sources = [
     { element: document.querySelector(".source-human"), targetOffset: -7 },
     { element: document.querySelector(".source-llm"), targetOffset: 7 },
@@ -625,10 +626,18 @@ function positionSourceArrows() {
 
     const sourceRect = element.getBoundingClientRect();
     const spriteRect = sprite.getBoundingClientRect();
+    const sourceIsAbove = spriteRect.bottom < panelRect.top;
     const startX = spriteRect.left + spriteRect.width / 2 - sourceRect.left;
-    const startY = spriteRect.top - sourceRect.top - 7;
-    const endX = targetRect.left + targetRect.width / 2 + targetOffset - sourceRect.left;
-    const endY = targetRect.bottom + 13 - sourceRect.top;
+    const startY = sourceIsAbove
+      ? spriteRect.bottom - sourceRect.top + 7
+      : spriteRect.top - sourceRect.top - 7;
+    const endX = (sourceIsAbove ? labelRect : panelRect).left
+      + (sourceIsAbove ? labelRect : panelRect).width / 2
+      + targetOffset
+      - sourceRect.left;
+    const endY = sourceIsAbove
+      ? labelRect.top - sourceRect.top - 11
+      : panelRect.bottom - sourceRect.top + 13;
     const deltaX = endX - startX;
     const deltaY = endY - startY;
 
@@ -639,8 +648,26 @@ function positionSourceArrows() {
   });
 }
 
+function positionFactsLabel() {
+  const label = document.querySelector(".pipeline-stage-facts .pipeline-label");
+  const shapes = Array.from(document.querySelectorAll(".fact-row img"));
+  if (!label || !shapes.length) return;
+
+  label.style.transform = "none";
+  const shapeRects = shapes.map((shape) => shape.getBoundingClientRect());
+  const footprintLeft = Math.min(...shapeRects.map((rect) => rect.left));
+  const footprintRight = Math.max(...shapeRects.map((rect) => rect.right));
+  const footprintCenter = (footprintLeft + footprintRight) / 2;
+  const labelRect = label.getBoundingClientRect();
+  const labelCenter = labelRect.left + labelRect.width / 2;
+  label.style.transform = `translateX(${footprintCenter - labelCenter}px)`;
+}
+
 function refreshHeroGeometry() {
-  window.requestAnimationFrame(positionSourceArrows);
+  window.requestAnimationFrame(() => {
+    positionFactsLabel();
+    positionSourceArrows();
+  });
 }
 
 window.addEventListener("scroll", updateStatus, { passive: true });
