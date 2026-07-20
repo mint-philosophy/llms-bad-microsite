@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Are LLMs Bad at Moral Reasoning? | MINT Lab</title>
+  <meta name="description" content="A MINT Lab microsite re-evaluating what MoReBench reveals about moral reasoning in language models.">
+  <link rel="icon" type="image/x-icon" href="favicon.ico">
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="favicon-192x192.png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=20260720-10">
+  <link rel="stylesheet" href="theme.css">
+  <link rel="stylesheet" href="https://mintresearch.org/assets/mint-banner.css">
+  <script>try{if(localStorage.getItem("mint-theme")==="light")document.documentElement.setAttribute("data-theme","light")}catch(e){}</script>
+  <script>
+    window.MintSiteNavConfig = {
+      target: "#siteNav",
+      local: {
+        parentId: "microsites",
+        currentId: "are-llms-bad",
+        label: "Are LLMs Bad?",
+        href: "#top",
+        sections: [
+          { id: "overview", href: "#overview", label: "Overview" },
+          { id: "paper", href: "#paper", label: "Paper" },
+          { id: "abstract", href: "#abstract", label: "Abstract" },
+          { id: "introduction", href: "#1-introduction", label: "Introduction" },
+          { id: "related-work", href: "#2-related-work", label: "Related Work" },
+          { id: "setup", href: "#3-experimental-setup", label: "Experimental Setup" },
+          { id: "finding-1", href: "#4-finding-1-model-rubrics-capture-most-human-rubric-content", label: "Finding 1" },
+          { id: "finding-2", href: "#5-finding-2-uncovered-moral-considerations", label: "Finding 2" },
+          { id: "finding-3", href: "#6-finding-3-explaining-the-score-gap", label: "Finding 3" },
+          { id: "discussion", href: "#7-discussion", label: "Discussion" },
+          { id: "conclusion", href: "#8-conclusion", label: "Conclusion" },
+          { id: "references", href: "#references", label: "References" },
+          {
+            id: "appendix",
+            href: "#appendix",
+            label: "Appendix",
+            children: [
+              { id: "appendix-a", href: "#a-finding-2-supplementary-evidence", label: "A Finding 2 evidence" },
+              { id: "appendix-b", href: "#b-finding-3-supplementary-evidence", label: "B Finding 3 evidence" },
+              { id: "appendix-c", href: "#c-prompt-templates-used-in-the-main-analyses", label: "C Prompt templates" },
+              { id: "appendix-d", href: "#d-run-details-and-model-identifiers", label: "D Run details" }
+            ]
+          },
+          { id: "about", href: "#about-site", label: "About" }
+        ]
+      }
+    };
+  </script>
+  <script src="https://mintresearch.org/assets/mint-site-nav.v1.js" defer></script>
+  <script src="https://mintresearch.org/assets/mint-banner.js" defer></script>
+  <script src="theme.js" defer></script>
+</head>
+<body>
+  <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Menu">
+    <svg width="22" height="22" viewBox="0 0 22 22" fill="none">
+      <path d="M4 6h14M4 11h14M4 16h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+    </svg>
+  </button>
+  <div class="mobile-overlay" id="mobileOverlay"></div>
+
+  <!-- Global navigation is rendered by mint-site-nav.v1.js. At instantiation,
+       update only MintSiteNavConfig.local above with this paper's real anchors. -->
+  <nav class="sidebar" id="sidebar" aria-label="MINT Lab navigation">
+    <a class="sidebar-header" href="https://mintresearch.org/" aria-label="MINT Lab home">
+      <span class="sidebar-title">MINT</span>
+      <span class="sidebar-sub">Research Lab</span>
+    </a>
+    <div class="search-trigger" id="searchTrigger">
+      <span>&#128269;</span> Search... <kbd>&#8984;K</kbd>
+    </div>
+    <div class="nav-pages" id="siteNav" data-mint-site-nav>
+      <!-- Deliberately small fallback: the shared renderer owns global labels,
+           links, and ordering. script.js adds this paper's configured outline. -->
+      <a href="https://mintresearch.org/" class="nav-link nav-page">MINT Lab navigation</a>
+      <a href="#top" class="nav-link nav-page active" aria-current="page" data-microsite-current>
+        <span class="nav-mark" aria-hidden="true">&#10095;</span>Are LLMs Bad?
+      </a>
+      <div class="nav-sections nav-local-sections expanded" role="group"
+           aria-label="Are LLMs Bad? page sections" data-nav-fallback-outline></div>
+    </div>
+  </nav>
+
+  <button class="sidebar-toggle" id="sidebarToggle" aria-label="Toggle sidebar">«</button>
+
+  <div class="search-overlay" id="searchOverlay">
+    <div class="search-box">
+      <input type="text" id="searchInput" placeholder="$ grep -r 'query' ./are-llms-bad/">
+      <div class="search-results" id="searchResults"></div>
+    </div>
+  </div>
+
+  <div class="top-banner" aria-label="MINT Lab masthead"></div>
+
+  <main id="top">
+    <section class="hero paper-hero" id="overview" aria-labelledby="hero-title">
+      <div class="paper-hero-inner">
+        <div class="hero-kicker">Preprint &middot; June 2026</div>
+        <h1 id="hero-title">Are LLMs Bad at Moral Reasoning?</h1>
+
+        <div class="paper-demo-slot hero-diagram-slot" data-paper-demo-slot>
+          <div class="moral-pipeline" aria-label="Scenario, morally relevant facts, rubric, and evaluated language model">
+            <div class="pipeline-stage pipeline-stage-scenario">
+              <div class="pipeline-label">Scenario</div>
+              <img class="pipeline-sprite scenario-sprite" src="assets/hero/scenario-window.png" alt="">
+              <span class="scenario-arrow" aria-hidden="true"></span>
+              <span class="stage-bracket bracket-left" aria-hidden="true">{</span>
+            </div>
+
+            <div class="pipeline-stage pipeline-stage-facts">
+              <div class="pipeline-label">Morally Relevant<br>Facts</div>
+              <div class="fact-list" aria-label="Morally relevant facts">
+                <div class="fact-row"><img src="assets/hero/criterion-triangle.png" alt=""></div>
+                <div class="fact-row"><img src="assets/hero/criterion-square.png" alt=""></div>
+                <div class="fact-row"><img src="assets/hero/criterion-circle.png" alt=""></div>
+                <div class="fact-row"><img src="assets/hero/criterion-x.png" alt=""></div>
+                <div class="fact-row"><img src="assets/hero/criterion-diamond.png" alt=""></div>
+              </div>
+            </div>
+
+            <div class="pipeline-stage pipeline-stage-rubric">
+              <div class="pipeline-label">Rubric</div>
+              <div class="rubric-list" aria-label="Rubric results">
+                <div class="rubric-row"><span class="rubric-box is-checked">✓</span></div>
+                <div class="rubric-row"><span class="rubric-box is-checked">✓</span></div>
+                <div class="rubric-row"><span class="rubric-box is-checked">✓</span></div>
+                <div class="rubric-row"><span class="rubric-box is-missed">×</span></div>
+                <div class="rubric-row"><span class="rubric-box is-missed">×</span></div>
+              </div>
+              <span class="stage-bracket bracket-right" aria-hidden="true">}</span>
+              <span class="bracket-arrow" aria-hidden="true"></span>
+            </div>
+
+            <div class="pipeline-stage pipeline-stage-evaluated">
+              <div class="pipeline-label">LLM<br>Evaluated</div>
+              <img class="pipeline-sprite evaluated-sprite" src="assets/hero/llm.png" alt="">
+            </div>
+
+            <div class="rubric-source-row">
+              <div class="rubric-source source-human">
+                <span class="source-arrow" aria-hidden="true"></span>
+                <img class="pipeline-sprite source-sprite" src="assets/hero/human-rubric.png" alt="">
+                <div class="source-label"><span class="source-heading">MoReBench (Chiu et al.):</span><br><span class="source-detail">Human-made rubrics</span></div>
+              </div>
+              <div class="rubric-source source-llm">
+                <span class="source-arrow" aria-hidden="true"></span>
+                <img class="pipeline-sprite source-sprite" src="assets/hero/llm.png" alt="">
+                <div class="source-label"><span class="source-heading">This paper:</span><br><span class="source-detail">How good are LLMs<br>at creating rubrics?</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <a class="paper-scroll-cue" href="#paper">
+          <span class="paper-scroll-icon" aria-hidden="true">&darr;</span>
+          <span>Paper below</span>
+        </a>
+      </div>
+    </section>
+
+    <div class="reading-layout">
+      <article class="paper-body">
+        <section id="paper" class="paper-section">
+          <div class="section-num">-01</div>
+          <h2>Paper</h2>
+          <p class="paper-title">Are LLMs Bad at Moral Reasoning?</p>
+          <p class="byline author-byline">
+            <span>Menghang Zhu<sup>1</sup></span>
+            <span>Seth Lazar<sup>2</sup></span>
+          </p>
+          <div class="affiliation-footnotes" aria-label="Author affiliations">
+            <p><sup>1</sup> School of Philosophy (Political Philosophy), Renmin University of China</p>
+            <p><sup>2</sup> School of Government and Policy, Johns Hopkins University</p>
+          </div>
+          <div class="link-row">
+            <a href="https://arxiv.org/abs/2606.11635">
+              <span class="link-icon arxiv-icon" aria-hidden="true">ar</span>
+              <span>arXiv</span>
+            </a>
+            <a href="https://arxiv.org/pdf/2606.11635">
+              <span class="link-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" focusable="false">
+                  <path d="M7 2h7l5 5v15H7z"></path>
+                  <path d="M14 2v6h5"></path>
+                  <path d="M9 15h6M9 18h4M9 12h6"></path>
+                </svg>
+              </span>
+              <span>PDF</span>
+            </a>
+            <a href="https://anonymous.4open.science/r/codereviewer-47F3/README.md">
+              <span class="link-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" focusable="false">
+                  <path d="m8 7-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"></path>
+                </svg>
+              </span>
+              <span>Code</span>
+            </a>
+            <a href="https://huggingface.co/datasets/forreview43/ai-vs-human-rubric-companion-data">
+              <span class="link-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" focusable="false">
+                  <path d="M4 6c0-1.66 3.58-3 8-3s8 1.34 8 3-3.58 3-8 3-8-1.34-8-3z"></path>
+                  <path d="M4 6v6c0 1.66 3.58 3 8 3s8-1.34 8-3V6"></path>
+                  <path d="M4 12v6c0 1.66 3.58 3 8 3s8-1.34 8-3v-6"></path>
+                  <path d="M8 18h.01M12 19h.01M16 18h.01"></path>
+                </svg>
+              </span>
+              <span>Dataset</span>
+            </a>
+            <a href="https://huggingface.co/datasets/forreview43/ai-vs-human-rubric-companion-data/tree/main/reviewer_sample">
+              <span class="link-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" focusable="false">
+                  <path d="M3 6h7l2 2h9v11H3z"></path>
+                  <path d="M3 9h18M8 13h8M8 16h5"></path>
+                </svg>
+              </span>
+              <span>Reviewer sample</span>
+            </a>
+          </div>
+          <div id="paperFootnotes" class="paper-footnotes" aria-label="Paper footnotes"></div>
+        </section>
+
+        <div id="paperText" class="paper-text" aria-label="Extracted paper text"></div>
+
+        <section id="about-site" class="paper-section about-site-section">
+          <div class="section-num">site</div>
+          <h2>About</h2>
+
+          <div class="about-block">
+            <h3>Site credit</h3>
+            <p>This site was made by the MINT Lab team with help from AI agents made by OpenAI and Anthropic.</p>
+          </div>
+
+          <div class="about-block">
+            <h3>How to cite</h3>
+            <pre class="bibtex-block" aria-label="BibTeX citation"><code>@misc{zhu2026llmsbadmoralreasoning,
+  title={Are LLMs Bad at Moral Reasoning?},
+  author={Menghang Zhu and Seth Lazar},
+  year={2026},
+  eprint={2606.11635},
+  archivePrefix={arXiv},
+  primaryClass={cs.CY},
+  url={https://arxiv.org/abs/2606.11635}
+}</code></pre>
+          </div>
+
+          <div class="about-block">
+            <h3>Source</h3>
+            <div id="aboutSource" class="about-source"></div>
+          </div>
+        </section>
+      </article>
+
+      <!-- RIGHT RAIL (notes): this is a small hand-maintained list of
+           quick-jump anchors to this paper's figures (e.g.
+           <a href="#figure-1">Figure 1</a> / <a href="#figure-2">Figure 2</a>).
+           Leave empty if the paper has no figures. -->
+      <aside class="side-rail right-rail" aria-label="Notes">
+        <div class="note figure-note-links">
+          <p></p>
+        </div>
+        <div class="rail-title">notes</div>
+        <div class="note">
+          <p><em>This paper has no footnotes</em></p>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <button class="back-to-text-cue" id="backToTextCue" type="button" hidden>
+    <span>Back to text</span>
+    <span class="back-to-text-icon" aria-hidden="true">&uarr;</span>
+  </button>
+
+  <footer class="statusline" id="statusline" aria-label="Reading status">
+    <div class="statusline-row statusline-row-top">
+      <span class="statusline-site">mintresearch.org</span>
+      <span class="statusline-section" id="statusSectionTop">top</span>
+    </div>
+    <div class="statusline-row statusline-row-bottom">
+      <img src="assets/minty-teal.png" alt="" class="statusline-minty">
+      <div class="statusline-progress">
+        <span class="statusline-bar" id="statusBar"></span>
+        <span class="statusline-pct" id="statusPct">0%</span>
+      </div>
+      <span class="statusline-site">arellmsbad.mintresearch.org</span>
+      <span class="statusline-section" id="statusSection">top</span>
+      <span class="statusline-tokens" id="tokenDisplay"><span class="arrow">down</span> 0 tokens</span>
+    </div>
+  </footer>
+
+  <script src="paper-content.js"></script>
+  <script src="script.js?v=20260720-2"></script>
+</body>
+</html>
