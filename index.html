@@ -12,7 +12,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=20260720-17">
+  <link rel="stylesheet" href="styles.css?v=20260721-9">
   <link rel="stylesheet" href="theme.css">
   <link rel="stylesheet" href="https://mintresearch.org/assets/mint-banner.css">
   <script>try{if(localStorage.getItem("mint-theme")==="light")document.documentElement.setAttribute("data-theme","light")}catch(e){}</script>
@@ -22,7 +22,7 @@
       local: {
         parentId: "microsites",
         currentId: "are-llms-bad",
-        label: "Are LLMs Bad?",
+        label: "Are LLMs Bad At Moral Reasoning?",
         href: "#top",
         sections: [
           { id: "overview", href: "#overview", label: "Overview" },
@@ -80,10 +80,10 @@
            links, and ordering. script.js adds this paper's configured outline. -->
       <a href="https://mintresearch.org/" class="nav-link nav-page">MINT Lab navigation</a>
       <a href="#top" class="nav-link nav-page active" aria-current="page" data-microsite-current>
-        <span class="nav-mark" aria-hidden="true">&#10095;</span>Are LLMs Bad?
+        <span class="nav-mark" aria-hidden="true">&#10095;</span>Are LLMs Bad At Moral Reasoning?
       </a>
       <div class="nav-sections nav-local-sections expanded" role="group"
-           aria-label="Are LLMs Bad? page sections" data-nav-fallback-outline></div>
+           aria-label="Are LLMs Bad At Moral Reasoning? page sections" data-nav-fallback-outline></div>
     </div>
   </nav>
 
@@ -99,8 +99,14 @@
   <div class="top-banner" aria-label="MINT Lab masthead"></div>
 
   <main id="top">
-    <section class="hero paper-hero" id="overview" aria-labelledby="hero-title">
+    <section class="hero paper-hero" id="overview" aria-labelledby="hero-title" data-scroll-hero data-demo-frame="morebench">
       <div class="paper-hero-inner">
+        <a class="paper-scroll-cue paper-scroll-cue--top" href="#paper">
+          <span>Scroll for demo</span>
+          <span class="paper-scroll-icon" aria-hidden="true">&darr;</span>
+          <span>Paper below</span>
+        </a>
+
         <div class="hero-kicker">Preprint &middot; June 2026</div>
         <h1 id="hero-title">Are LLMs Bad at Moral Reasoning?</h1>
 
@@ -144,20 +150,20 @@
 
             <div class="rubric-source-row">
               <div class="rubric-source source-human">
-                <span class="source-arrow" aria-hidden="true"></span>
                 <img class="pipeline-sprite source-sprite" src="assets/hero/human-rubric.png" alt="">
-                <div class="source-label"><span class="source-heading">MoReBench (Chiu et al.):</span><br><span class="source-detail">Human-made rubrics for testing LLMs</span></div>
+                <div class="source-label"><span class="source-heading">MoReBench (Chiu et al.):</span><br><span class="source-detail">Human-made rubrics for testing LLM moral reasoning</span></div>
               </div>
-              <div class="rubric-source source-llm">
-                <span class="source-arrow" aria-hidden="true"></span>
+              <div class="rubric-source source-llm" aria-hidden="true">
                 <img class="pipeline-sprite source-sprite" src="assets/hero/llm.png" alt="">
-                <div class="source-label"><span class="source-heading">This paper:</span><br><span class="source-detail">How good are LLMs<br>at creating rubrics?</span></div>
+                <div class="source-label"><span class="source-heading">This paper:</span><br><span class="source-detail">How good are LLMs at creating such rubrics?</span></div>
               </div>
+              <span class="rubric-author-arrow" aria-hidden="true"></span>
             </div>
           </div>
         </div>
 
-        <a class="paper-scroll-cue" href="#paper">
+        <a class="paper-scroll-cue paper-scroll-cue--bottom" href="#paper">
+          <span>Scroll for demo</span>
           <span class="paper-scroll-icon" aria-hidden="true">&darr;</span>
           <span>Paper below</span>
         </a>
@@ -295,6 +301,6 @@
   </footer>
 
   <script src="paper-content.js"></script>
-  <script src="script.js?v=20260720-3"></script>
+  <script src="script.js?v=20260721-5"></script>
 </body>
 </html>

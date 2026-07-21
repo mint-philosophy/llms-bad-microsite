@@ -151,9 +151,29 @@ h1 {
   text-align: center;
 }
 
+.paper-hero[data-scroll-hero] {
+  --hero-scroll-distance: max(900px, 105vh);
+  min-height: calc(100vh - var(--banner-h, 132px) - var(--statusline-h, 30px) + var(--hero-scroll-distance));
+  padding: 0;
+  display: block;
+  overflow: visible;
+}
+
 .paper-hero-inner {
   width: min(100%, 1040px);
   margin: 0 auto;
+}
+
+.paper-hero[data-scroll-hero] .paper-hero-inner {
+  position: sticky;
+  top: var(--banner-h, 132px);
+  min-height: calc(100vh - var(--banner-h, 132px) - var(--statusline-h, 30px));
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 34px clamp(18px, 5vw, 72px) 30px;
+  overflow: hidden;
 }
 
 .paper-hero h1 {
@@ -182,7 +202,7 @@ h1 {
 .hero-diagram-slot {
   display: block;
   width: min(100%, 1040px);
-  margin: clamp(1.5rem, 4vh, 2.8rem) auto 0;
+  margin: clamp(1rem, 2.5vh, 1.9rem) auto 0;
 }
 
 .moral-pipeline {
@@ -440,7 +460,7 @@ h1 {
   position: absolute;
   z-index: 0;
   left: calc(37px + var(--fact-shift, 0px));
-  right: calc(-1 * (clamp(34px, 5.4vw, 72px) + 50% - 32px));
+  right: var(--fact-line-right, calc(-1 * (clamp(34px, 5.4vw, 72px) + 50% - 32px) - 20px));
   top: calc(50% - 1px);
   height: 3px;
   background: repeating-linear-gradient(to right, color-mix(in srgb, var(--text-2) 72%, transparent) 0 5px, transparent 5px 14px);
@@ -534,9 +554,8 @@ h1 {
 .rubric-source-row {
   grid-column: 1 / 5;
   grid-row: 1;
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: clamp(18px, 3vw, 42px);
+  display: block;
+  height: 126px;
   position: relative;
   padding-bottom: 28px;
 }
@@ -546,43 +565,54 @@ h1 {
 }
 
 .rubric-source {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: min(52%, 480px);
+  height: 126px;
   min-width: 0;
-  position: relative;
   display: flex;
   flex-direction: row;
   align-items: center;
   gap: clamp(10px, 1.8vw, 20px);
+  will-change: transform, opacity;
 }
 
 .rubric-source::before {
   display: none;
 }
 
-.source-arrow {
-  position: absolute;
-  z-index: 3;
-  left: 0;
-  top: 0;
-  height: 2px;
-  background: var(--accent);
-  transform-origin: 0 50%;
-}
-
-.source-arrow::after {
-  content: "";
-  position: absolute;
-  top: 50%;
-  right: -1px;
-  width: 9px;
-  height: 9px;
-  border-top: 2px solid var(--accent);
-  border-right: 2px solid var(--accent);
-  transform: translateY(-50%) rotate(45deg);
-}
-
 .source-sprite {
   width: min(34%, 112px);
   aspect-ratio: 1;
+}
+
+.source-llm .source-sprite {
+  width: min(39%, 126px);
+}
+
+.rubric-author-arrow {
+  position: absolute;
+  z-index: 5;
+  top: calc(100% - 2px);
+  left: 50%;
+  width: 2px;
+  height: 18px;
+  background: var(--accent);
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+.rubric-author-arrow::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  width: 8px;
+  height: 8px;
+  border-right: 2px solid var(--accent);
+  border-bottom: 2px solid var(--accent);
+  transform: translate(-50%, 1px) rotate(45deg);
 }
 
 .source-label {
@@ -610,6 +640,7 @@ h1 {
 
 .source-human {
   justify-content: flex-end;
+  opacity: 1;
 }
 
 .source-llm .source-label {
@@ -619,6 +650,7 @@ h1 {
 
 .source-llm {
   justify-content: flex-start;
+  opacity: 0;
 }
 
 
@@ -658,7 +690,7 @@ h1 {
   }
 
   .fact-row::after {
-    right: calc(-1 * (48px + 50% - 32px));
+    right: var(--fact-line-right, calc(-1 * (48px + 50% - 32px) - 20px));
   }
 
   .scenario-sprite,
@@ -692,7 +724,32 @@ h1 {
   }
 
   .rubric-source-row {
-    gap: 24px;
+    height: 96px;
+    padding-bottom: 24px;
+  }
+
+  .rubric-source {
+    width: 52%;
+    height: 96px;
+  }
+
+  .source-llm .source-sprite {
+    width: min(38%, 96px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .paper-hero[data-scroll-hero] {
+    min-height: calc(100vh - var(--banner-h, 132px) - var(--statusline-h, 30px));
+  }
+
+  .paper-hero[data-scroll-hero] .paper-hero-inner {
+    position: relative;
+    top: auto;
+  }
+
+  .rubric-source {
+    will-change: auto;
   }
 }
 
@@ -702,14 +759,27 @@ h1 {
 }
 
 .paper-scroll-cue {
-  display: inline-flex;
+  display: flex;
   align-items: center;
-  gap: 10px;
+  justify-content: center;
+  align-self: center;
+  width: max-content;
+  max-width: 100%;
+  gap: 12px;
   color: var(--accent);
   font-family: var(--font-ui);
   font-size: 11px;
   letter-spacing: 1px;
   text-transform: uppercase;
+}
+
+.paper-scroll-cue--top {
+  margin: 0 auto clamp(14px, 2vh, 22px);
+}
+
+.paper-scroll-cue--bottom {
+  margin-right: auto;
+  margin-left: auto;
 }
 
 .paper-scroll-cue:hover {
@@ -1979,6 +2049,10 @@ main {
 }
 
 @media (max-width: 900px) {
+  :root {
+    --statusline-h: 42px;
+  }
+
   .sidebar-toggle {
     display: none;
   }

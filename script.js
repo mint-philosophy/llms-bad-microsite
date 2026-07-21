@@ -13,9 +13,13 @@ const readingLayout = document.querySelector(".reading-layout");
 const rightRail = document.querySelector(".right-rail");
 const fallbackOutlineMount = document.querySelector("[data-nav-fallback-outline]");
 const backToTextCue = document.getElementById("backToTextCue");
+const scrollHero = document.querySelector("[data-scroll-hero]");
+const reducedHeroMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 const PAPER_RAIL_COLLAPSE_WIDTH = 1280;
 let citationReturnTarget = null;
 let citationReturnScrollY = 0;
+let heroFrame = 0;
+let heroProgress = 0;
 
 function escapeHtml(value) {
   return String(value)
@@ -449,7 +453,10 @@ sidebarToggle?.addEventListener("click", () => {
   const collapsed = document.body.classList.toggle("sidebar-collapsed");
   sidebarToggle.textContent = collapsed ? "»" : "«";
   localStorage.setItem("sidebar-collapsed", collapsed ? "1" : "0");
-  setTimeout(updateNotesRail, 350);
+  setTimeout(() => {
+    updateNotesRail();
+    refreshHeroGeometry();
+  }, 350);
 });
 
 function openSearch() {
@@ -607,45 +614,46 @@ function updateStatus() {
 
 }
 
-function positionSourceArrows() {
+function clamp01(value) {
+  return Math.min(1, Math.max(0, value));
+}
+
+function smoothstep(start, end, value) {
+  const amount = clamp01((value - start) / Math.max(0.0001, end - start));
+  return amount * amount * (3 - 2 * amount);
+}
+
+function positionRubricSources(progress) {
+  const sourceRow = document.querySelector(".rubric-source-row");
   const targetPanel = document.querySelector(".rubric-list");
-  const targetLabel = document.querySelector(".pipeline-stage-rubric .pipeline-label");
-  if (!targetPanel || !targetLabel) return;
+  const human = document.querySelector(".source-human");
+  const paper = document.querySelector(".source-llm");
+  const authorArrow = sourceRow?.querySelector(".rubric-author-arrow");
+  const humanSprite = human?.querySelector(".source-sprite");
+  const paperSprite = paper?.querySelector(".source-sprite");
+  if (!sourceRow || !targetPanel || !human || !paper || !authorArrow || !humanSprite || !paperSprite) return;
 
+  human.style.transform = "none";
+  paper.style.transform = "none";
+
+  const rowRect = sourceRow.getBoundingClientRect();
   const panelRect = targetPanel.getBoundingClientRect();
-  const labelRect = targetLabel.getBoundingClientRect();
-  const sources = [
-    { element: document.querySelector(".source-human"), targetOffset: -7 },
-    { element: document.querySelector(".source-llm"), targetOffset: 7 },
-  ];
+  const humanSpriteRect = humanSprite.getBoundingClientRect();
+  const paperSpriteRect = paperSprite.getBoundingClientRect();
+  const rubricCenter = panelRect.left + panelRect.width / 2;
+  authorArrow.style.left = `${rubricCenter - rowRect.left}px`;
+  const humanBase = rubricCenter - (humanSpriteRect.left + humanSpriteRect.width / 2);
+  const paperEnd = rubricCenter - (paperSpriteRect.left + paperSpriteRect.width / 2);
+  const travel = Math.min(230, Math.max(112, rowRect.width * 0.255));
+  const humanX = humanBase - travel * progress;
+  const paperX = paperEnd + travel * (1 - progress);
 
-  sources.forEach(({ element, targetOffset }) => {
-    const arrow = element?.querySelector(".source-arrow");
-    const sprite = element?.querySelector(".source-sprite");
-    if (!arrow || !sprite) return;
-
-    const sourceRect = element.getBoundingClientRect();
-    const spriteRect = sprite.getBoundingClientRect();
-    const sourceIsAbove = spriteRect.bottom < panelRect.top;
-    const startX = spriteRect.left + spriteRect.width / 2 - sourceRect.left;
-    const startY = sourceIsAbove
-      ? spriteRect.bottom - sourceRect.top + 7
-      : spriteRect.top - sourceRect.top - 7;
-    const endX = (sourceIsAbove ? labelRect : panelRect).left
-      + (sourceIsAbove ? labelRect : panelRect).width / 2
-      + targetOffset
-      - sourceRect.left;
-    const endY = sourceIsAbove
-      ? labelRect.top - sourceRect.top - 11
-      : panelRect.bottom - sourceRect.top + 13;
-    const deltaX = endX - startX;
-    const deltaY = endY - startY;
-
-    arrow.style.left = `${startX}px`;
-    arrow.style.top = `${startY}px`;
-    arrow.style.width = `${Math.hypot(deltaX, deltaY)}px`;
-    arrow.style.transform = `translateY(-50%) rotate(${Math.atan2(deltaY, deltaX)}rad)`;
-  });
+  human.style.transform = `translate3d(${humanX}px, 0, 0)`;
+  human.style.opacity = String(1 - progress * 0.5);
+  paper.style.transform = `translate3d(${paperX}px, 0, 0)`;
+  paper.style.opacity = String(progress);
+  paper.style.pointerEvents = progress > 0.05 ? "auto" : "none";
+  paper.setAttribute("aria-hidden", progress > 0.05 ? "false" : "true");
 }
 
 function positionFactsLabel() {
@@ -663,14 +671,54 @@ function positionFactsLabel() {
   label.style.transform = `translateX(${footprintCenter - labelCenter}px)`;
 }
 
-function refreshHeroGeometry() {
-  window.requestAnimationFrame(() => {
-    positionFactsLabel();
-    positionSourceArrows();
+function positionFactLines() {
+  const factRows = [...document.querySelectorAll(".fact-row")];
+  const rubricBoxes = [...document.querySelectorAll(".rubric-box")];
+
+  factRows.forEach((row, index) => {
+    const box = rubricBoxes[index];
+    if (!box) return;
+
+    const rowRect = row.getBoundingClientRect();
+    const boxRect = box.getBoundingClientRect();
+    row.style.setProperty("--fact-line-right", `${rowRect.right - boxRect.left}px`);
   });
 }
 
-window.addEventListener("scroll", updateStatus, { passive: true });
+function updateScrollHero() {
+  heroFrame = 0;
+  if (!scrollHero) return;
+
+  const bannerHeight = banner?.getBoundingClientRect().height || 0;
+  const statusHeight = document.querySelector(".statusline")?.getBoundingClientRect().height || 0;
+  const viewportHeight = Math.max(1, window.innerHeight - bannerHeight - statusHeight);
+  const distance = Math.max(1, scrollHero.offsetHeight - viewportHeight);
+  heroProgress = reducedHeroMotion.matches
+    ? 1
+    : clamp01(window.scrollY / distance);
+  const sourceProgress = smoothstep(0.24, 0.72, heroProgress);
+
+  scrollHero.style.setProperty("--hero-progress", heroProgress.toFixed(4));
+  scrollHero.style.setProperty("--source-progress", sourceProgress.toFixed(4));
+  scrollHero.dataset.demoFrame = sourceProgress < 0.02
+    ? "morebench"
+    : sourceProgress > 0.98
+      ? "paper"
+      : "transition";
+
+  positionFactsLabel();
+  positionFactLines();
+  positionRubricSources(sourceProgress);
+}
+
+function refreshHeroGeometry() {
+  if (!heroFrame) heroFrame = window.requestAnimationFrame(updateScrollHero);
+}
+
+window.addEventListener("scroll", () => {
+  updateStatus();
+  refreshHeroGeometry();
+}, { passive: true });
 window.addEventListener("resize", () => {
   updateNotesRail();
   updateStatus();
@@ -678,6 +726,7 @@ window.addEventListener("resize", () => {
 });
 window.addEventListener("load", refreshHeroGeometry);
 document.fonts?.ready.then(refreshHeroGeometry);
+reducedHeroMotion.addEventListener?.("change", refreshHeroGeometry);
 document.querySelectorAll(".source-sprite").forEach((sprite) => {
   if (!sprite.complete) sprite.addEventListener("load", refreshHeroGeometry, { once: true });
 });
