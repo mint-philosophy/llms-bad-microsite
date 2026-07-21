@@ -11,6 +11,7 @@ const paperText = document.getElementById("paperText");
 const paperFootnotes = document.getElementById("paperFootnotes");
 const readingLayout = document.querySelector(".reading-layout");
 const rightRail = document.querySelector(".right-rail");
+const figureNoteLinks = document.querySelector(".figure-note-links");
 const fallbackOutlineMount = document.querySelector("[data-nav-fallback-outline]");
 const backToTextCue = document.getElementById("backToTextCue");
 const scrollHero = document.querySelector("[data-scroll-hero]");
@@ -125,8 +126,16 @@ function renderPaperFootnotes() {
   `).join("");
 }
 
+function figureDomId(figure) {
+  return String(figure?.label || "")
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-|-$/g, "");
+}
+
 function renderFigure(figure, caption) {
-  const id = figure.label ? ` id="${escapeHtml(figure.label.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, ""))}"` : "";
+  const figureId = figureDomId(figure);
+  const id = figureId ? ` id="${escapeHtml(figureId)}"` : "";
   return `
     <figure${id} class="paper-figure">
       <a class="paper-figure-link" href="${escapeHtml(figure.src)}" target="_blank" rel="noreferrer" aria-label="Open ${escapeHtml(figure.label)} full size">
@@ -136,6 +145,34 @@ function renderFigure(figure, caption) {
       <a class="figure-open" href="${escapeHtml(figure.src)}" target="_blank" rel="noreferrer">open full size</a>
     </figure>
   `;
+}
+
+function renderFigureNoteLinks() {
+  if (!figureNoteLinks) return;
+
+  const seenIds = new Set();
+  const figures = Array.isArray(window.PAPER_FIGURES)
+    ? window.PAPER_FIGURES.filter((figure) => {
+        const id = figureDomId(figure);
+        if (!figure?.label || !id || seenIds.has(id) || !document.getElementById(id)) return false;
+        seenIds.add(id);
+        return true;
+      })
+    : [];
+
+  figureNoteLinks.replaceChildren();
+  figureNoteLinks.hidden = figures.length === 0;
+  if (!figures.length) return;
+
+  const paragraph = document.createElement("p");
+  figures.forEach((figure, index) => {
+    if (index > 0) paragraph.append(document.createTextNode(" / "));
+    const link = document.createElement("a");
+    link.href = `#${figureDomId(figure)}`;
+    link.textContent = figure.label;
+    paragraph.append(link);
+  });
+  figureNoteLinks.append(paragraph);
 }
 
 function renderTable(table) {
@@ -312,6 +349,7 @@ function renderAboutSource() {
 
 renderPaperFootnotes();
 renderPaperSections();
+renderFigureNoteLinks();
 renderAboutSource();
 
 document.addEventListener("click", (event) => {

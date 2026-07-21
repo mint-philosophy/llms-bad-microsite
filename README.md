@@ -1,4 +1,4 @@
-# Are LLMs Bad? — microsite
+# Are LLMs Bad at Moral Reasoning? — microsite
 
 A static, single-paper microsite for **_Are LLMs Bad at Moral Reasoning?_** (Menghang Zhu and Seth Lazar),
 built by the [MINT Lab](https://www.mintresearch.org).
@@ -12,9 +12,11 @@ Source of record: [arXiv](https://arxiv.org/abs/2606.11635).
 
 ---
 
-## Optional auto-sync from source
+## Automatic source sync
 
-**A new site starts with automatic source updates off.**
+The template starts new sites with automatic source updates off. This repository
+has deliberately enabled its scheduled arXiv sync because arXiv is the
+authoritative source of record.
 
 The repository includes a scheduled GitHub Action
 (`.github/workflows/sync-from-source.yml`) that can check arXiv once a day. When
@@ -26,7 +28,7 @@ The whole thing is gated by one conspicuous flag in `paper.config.json`, sitting
 right under the `source` block:
 
 ```json
-"autoSyncFromSource": false,
+"autoSyncFromSource": true,
 ```
 
 | `autoSyncFromSource` | Behaviour |
@@ -34,10 +36,9 @@ right under the `source` block:
 | `false` (safe default) | **Auto-sync is off.** The scheduled workflow does nothing. Review and regenerate content manually while setting up the site, and keep this value for a newer local draft, private manuscript, or any non-arXiv source of truth. |
 | `true` (deliberate opt-in) | The declared arXiv version is authoritative. The daily workflow may update committed content when that source changes. Enable this only after reviewing the generated site. |
 
-Set it to `true` only when arXiv is authoritative for this paper. Return it to
-`false` the moment a human-managed or different source becomes authoritative.
-That one switch decides whether the scheduled sync or a human owns content
-updates.
+For this repository, leave it `true` while arXiv remains authoritative. Set it to
+`false` if a human-managed draft or another source becomes authoritative. That
+one switch decides whether the scheduled sync or a human owns content updates.
 
 > **`source.kind: "private"` ⇒ `autoSyncFromSource: false`.** A private source has
 > nothing on arXiv to fetch, so auto-sync has nothing to do. The workflow already
@@ -123,7 +124,7 @@ through browser contracts, with a versioned contract for global navigation:
   commit.
 - **Inherited MINT banner and sidebar** — `index.html` loads the banner and the
   versioned primary navigation from `mintresearch.org`. The paper supplies only its
-  local injection beneath `microsites`: paper slug/current id, short label,
+  local injection beneath `microsites`: paper slug/current id, page label,
   `href: "#top"`, and section list. That same section data instantiates the fixed
   sidebar branch and its degraded fallback.
   Global labels and URLs are not copied into this repository. At runtime the active
@@ -131,10 +132,10 @@ through browser contracts, with a versioned contract for global navigation:
   separate “On this page” heading.
 - **`index.html` / `script.js` / `styles.css` / `theme.css`** — the paper-owned
   static shell and local theme. `script.js` reads the generated globals and
-  renders the page, including the **Source** block in About. The default hero is a
-  static single-screen introduction with an inert demo slot. Bespoke demos can
-  supply their own implementation, while `examples/scrolling-hero/` provides a
-  generic opt-in sticky-step recipe with reduced-motion behaviour.
+  renders the page, including the **Source** block in About. This site uses a
+  bespoke two-state scroll-animated hero contrasting human-made MoReBench rubrics
+  with LLM-created rubrics, with a reduced-motion fallback. The template's generic
+  opt-in recipe remains in `examples/scrolling-hero/`.
 - **Semantic typography** — `--font-prose` is Newsreader for sustained body text
   and references, the paper title, authors, and affiliations, matching Blind
   Refusal; `--font-ui` is JetBrains Mono for the hero display, navigation,
@@ -173,7 +174,6 @@ browser restrictions on loading the generated `paper-content.js`.)
 This site was built from **`microsite-template`**. Every per-paper microsite carries
 its own `paper.config.json` + `paper-assets/`, the generic extractor, and the
 optional source-sync workflow, while inheriting the MINT banner and global sidebar
-contracts. Keep the auto-sync section above intact, retain the safe `false`
-default while reviewing a new site, and opt in only when the declared arXiv source
-is authoritative. See `INSTANTIATE.md` in the template for the full
-build-from-scratch procedure.
+contracts. The template retains the safe `false` default for new sites; this
+repository is deliberately opted in while arXiv remains authoritative. See
+`INSTANTIATE.md` in the template for the full build-from-scratch procedure.
